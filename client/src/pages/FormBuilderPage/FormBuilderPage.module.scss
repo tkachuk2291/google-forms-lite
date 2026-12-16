@@ -1,0 +1,80 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  @include panel;
+  margin-bottom: 24px;
+  border-top: 6px solid $color-ink;
+}
+
+.title,
+.description {
+  width: 100%;
+  padding: 4px 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: $color-ink;
+  font: inherit;
+  resize: vertical;
+
+  &::placeholder {
+    color: #9aa3b5;
+  }
+
+  &:focus {
+    outline: none;
+    border-bottom-color: $color-marker;
+  }
+}
+
+.title {
+  font-family: $font-display;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.description {
+  margin-top: 8px;
+  color: $color-muted;
+}
+
+.questions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.add {
+  margin-left: 56px;
+  padding: 20px 24px;
+  border: 2px dashed $color-border;
+  border-radius: $radius;
+
+  @media (max-width: $mobile) {
+    margin-left: 0;
+  }
+}
+
+.addLabel {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.addButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 32px;
+}

@@ -1,0 +1,57 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 32px;
+
+  @media (max-width: $mobile) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.title {
+  font-size: 44px;
+  letter-spacing: -0.02em;
+}
+
+.marker {
+  @include marker;
+}
+
+.subtitle {
+  margin: 10px 0 0;
+  color: $color-muted;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+
+  li + li {
+    border-top: 1px solid $color-border;
+  }
+}
+
+.empty {
+  padding: 56px 24px;
+  border: 2px dashed $color-border;
+  border-radius: $radius;
+  text-align: center;
+
+  h2 {
+    font-size: 22px;
+  }
+
+  p {
+    margin: 8px 0 0;
+  }
+}

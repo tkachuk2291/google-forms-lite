@@ -1,0 +1,51 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.card {
+  @include panel;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.heading {
+  font-size: 20px;
+}
+
+.list {
+  margin: 0;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid $color-border;
+
+  @media (max-width: $mobile) {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+.question {
+  color: $color-muted;
+}
+
+.index {
+  color: $color-number;
+  font-weight: 600;
+}
+
+.answer {
+  margin: 0;
+  font-weight: 600;
+}

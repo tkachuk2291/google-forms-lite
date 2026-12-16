@@ -1,0 +1,13 @@
+@use '../../styles/mixins' as *;
+
+.box {
+  @include panel;
+
+  h1 {
+    font-size: 28px;
+  }
+
+  p {
+    margin: 8px 0 20px;
+  }
+}

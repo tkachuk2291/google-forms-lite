@@ -1,0 +1,79 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.item {
+  display: flex;
+  gap: 20px;
+
+  @media (max-width: $mobile) {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+.number {
+  width: 36px;
+  flex-shrink: 0;
+  padding-top: 26px;
+  font-family: $font-display;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  color: $color-number;
+  text-align: right;
+
+  @media (max-width: $mobile) {
+    padding-top: 0;
+    text-align: left;
+  }
+}
+
+.item:focus-within .number {
+  color: $color-ink;
+}
+
+.card {
+  @include panel;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.invalid {
+  border-color: $color-error;
+}
+
+.title {
+  float: left;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.star {
+  color: $color-error;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid $color-border;
+  border-radius: $radius-small;
+  cursor: pointer;
+  transition: border-color 0.15s;
+
+  &:hover {
+    border-color: $color-ink;
+  }
+}
+
+.date {
+  max-width: 220px;
+}

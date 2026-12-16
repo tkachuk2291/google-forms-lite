@@ -1,0 +1,83 @@
+@use '../../styles/variables' as *;
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.marker {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid $color-border;
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+.square {
+  border-radius: 4px;
+}
+
+.input {
+  flex: 1;
+  padding: 6px 0;
+  border: none;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: $color-ink;
+  font: inherit;
+
+  &:hover {
+    border-bottom-color: $color-border;
+  }
+
+  &:focus {
+    outline: none;
+    border-bottom: 2px solid $color-ink;
+  }
+}
+
+.remove {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: $color-muted;
+  font-size: 20px;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-bg;
+    color: $color-ink;
+  }
+
+  &:disabled {
+    visibility: hidden;
+  }
+}
+
+.add {
+  align-self: flex-start;
+  margin-left: 30px;
+  padding: 4px 0;
+  border: none;
+  background: none;
+  color: $color-muted;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-ink;
+  }
+}

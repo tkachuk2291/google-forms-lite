@@ -1,0 +1,135 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.item {
+  display: flex;
+  gap: 20px;
+
+  @media (max-width: $mobile) {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+.number {
+  width: 36px;
+  flex-shrink: 0;
+  padding-top: 22px;
+  font-family: $font-display;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  color: $color-number;
+  text-align: right;
+
+  @media (max-width: $mobile) {
+    padding-top: 0;
+    text-align: left;
+  }
+}
+
+.card {
+  @include panel;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: border-color 0.15s;
+
+  &:focus-within {
+    border-color: $color-ink;
+  }
+}
+
+.item:focus-within .number {
+  color: $color-ink;
+}
+
+.invalid {
+  border-color: $color-error;
+}
+
+.top {
+  display: flex;
+  gap: 12px;
+
+  @media (max-width: $mobile) {
+    flex-direction: column;
+  }
+}
+
+.title {
+  @include field;
+  flex: 1;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.select {
+  @include field;
+  width: 180px;
+  cursor: pointer;
+
+  @media (max-width: $mobile) {
+    width: 100%;
+  }
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid $color-border;
+}
+
+.move {
+  display: flex;
+  gap: 4px;
+  margin-right: auto;
+}
+
+.iconButton {
+  width: 34px;
+  height: 34px;
+  border: 1px solid $color-border;
+  border-radius: 50%;
+  background: $color-surface;
+  color: $color-ink;
+  font-size: 16px;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: $color-ink;
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+.required {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.delete {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: $color-muted;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-error-bg;
+    color: $color-error;
+  }
+}
